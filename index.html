@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressive × Runway · Account POV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0077B3;      /* Progressive Blue (primary) */
+    --steel:#0A3360;     /* Steel Blue 900 */
+    --steel-700:#405E7C;
+    --steel-300:#D1E2E5;
+    --steel-100:#F4F9FA;
+    --sky:#4EBEE5;       /* Blue 500, accent on dark */
+    --sky-300:#8FD8F2;
+    --ink:#2D2D2D;       /* Gray 900 */
+    --mute:#707070;
+    --white:#FFFFFF;
+    --orange:#FF8A39;
+    --line-dark:rgba(255,255,255,.14);
+    --card-dark:rgba(255,255,255,.055);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#061f3b;overflow:hidden}
+  body{font-family:"Inter Tight","Inter",system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* fixed 16:9 stage, scaled to fit */
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+  .slide{position:absolute;inset:0;padding:44px 64px 40px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .45s ease}
+  .slide.active{opacity:1;pointer-events:auto}
+  .dark{background:var(--steel);color:var(--white)}
+  .light{background:var(--steel-100);color:var(--ink)}
+
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:center;height:28px;flex:none}
+  .lockup{display:flex;align-items:center;gap:14px;font-weight:700;font-size:20px;letter-spacing:-.01em}
+  .lockup .x{font-weight:400;opacity:.55;font-size:16px}
+  .lockup .rw{font-weight:800;letter-spacing:-.04em;font-size:22px}
+  .light .lockup .prog{color:var(--blue)}
+  .tag{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+
+  .head{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-bottom:18px;border-bottom:1px solid var(--line-dark);flex:none}
+  .light .head{border-color:#c9d6dc}
+  h1{font-size:76px;line-height:.95;font-weight:800;letter-spacing:-.035em}
+  .head .sub{max-width:520px;text-align:right;font-size:15px;line-height:1.45;opacity:.8}
+
+  .body{position:relative;flex:1;display:flex;flex-direction:column;gap:14px;margin-top:20px;min-height:0}
+  .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-dark);padding-top:12px;margin-top:14px;font-size:11.5px;letter-spacing:.06em;opacity:.7;flex:none}
+  .light .foot{border-color:#c9d6dc}
+  .foot .src a{text-decoration:underline;text-underline-offset:2px}
+
+  /* slide 1: quotes */
+  .quote{display:grid;grid-template-columns:150px 1fr 150px;overflow:hidden;background:var(--card-dark);border:1px solid var(--line-dark);border-radius:6px;min-height:0}
+  .who{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-right:1px solid var(--line-dark);padding:12px}
+  .who.photo{padding:0;position:relative;background-size:cover;background-position:center 25%;justify-content:flex-end;align-items:stretch}
+  .who.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,51,96,.92) 0%,rgba(10,51,96,.15) 55%,rgba(10,51,96,0) 100%)}
+  .who.photo .nm{position:relative;z-index:1;padding:8px 10px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
+  .who.photo .nm small{display:block;font-weight:500;opacity:.8;font-size:9.5px;letter-spacing:.1em}
+  .mono{width:62px;height:62px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .mono.alt{background:var(--white);color:var(--steel)}
+  .mono.alt2{background:var(--sky);color:var(--steel)}
+  .qtext{padding:18px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .qtext blockquote{font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
+  .qtext blockquote u{text-decoration:none;box-shadow:inset 0 -3px 0 var(--sky)}
+  .qtext .ctx{font-size:14px;opacity:.75;line-height:1.4}
+  .qtext .by{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:2px}
+  .qtext .by b{opacity:1;font-weight:700}
+  .sig{border-left:1px solid var(--line-dark);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:10px}
+  .sig .n{font-size:40px;font-weight:800;letter-spacing:-.03em}
+  .sig .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;line-height:1.4}
+
+  .pressure{display:flex;align-items:center;gap:14px;border:1px solid var(--line-dark);border-radius:6px;padding:14px 20px}
+  .pressure .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;width:150px;line-height:1.35}
+  .chip{border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:8px 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .arrow{opacity:.6}
+  .pressure .note a{text-decoration:underline;text-underline-offset:2px}
+  .pressure .note{margin-left:auto;text-align:right;font-size:12px;opacity:.65;max-width:300px;line-height:1.4}
+  .thesis{display:grid;grid-template-columns:170px 1fr;align-items:center;background:var(--white);color:var(--steel);border-radius:6px;padding:20px 26px}
+  .thesis .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+  .thesis h2{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .thesis p{font-size:16px;line-height:1.45;color:var(--ink);margin-top:8px;max-width:1150px}
+
+  /* slide 2: use cases */
+  .ucs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0}
+  .uc{background:var(--card-dark);border:1px solid var(--line-dark);border-radius:6px;padding:26px 26px 20px;display:flex;flex-direction:column;gap:13px}
+  .uc .num{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  .uc .num b{font-size:30px;letter-spacing:-.03em;opacity:1}
+  .uc h3{font-size:34px;line-height:1.02;font-weight:800;letter-spacing:-.025em}
+  .row{display:grid;grid-template-columns:104px 1fr;gap:12px;font-size:16.5px;line-height:1.4;padding-top:12px;border-top:1px solid var(--line-dark)}
+  .row .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;padding-top:3px}
+  .row.rw .v{color:var(--sky-300)}
+  .row.out .v{font-weight:700}
+  .uc .persona{margin-top:auto;font-size:13px;letter-spacing:.06em;opacity:.75;border-top:1px solid var(--line-dark);padding-top:10px}
+
+  /* slide 3: ROI */
+  .roi{display:grid;grid-template-columns:1fr 150px 1fr;gap:16px;flex:1;min-height:0}
+  .panel{border-radius:6px;padding:20px 24px;display:flex;flex-direction:column}
+  .panel.base{background:var(--white);border:1px solid #c9d6dc}
+  .panel.run{background:var(--steel);color:var(--white)}
+  .panel .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid currentColor;padding-bottom:10px;margin-bottom:4px}
+  .panel.base .ph{border-color:#c9d6dc}
+  .panel.run .ph{border-color:var(--line-dark)}
+  .panel h3{font-size:30px;font-weight:800;letter-spacing:-.025em}
+  .panel .ph span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+  .field{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #e3ebee;flex:1}
+  .panel.run .field{border-color:var(--line-dark)}
+  .field:last-child{border-bottom:none}
+  .field .fl{font-size:15px;font-weight:600}
+  .field .fl small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-weight:500;margin-top:3px}
+  .field input{width:150px;text-align:right;font:inherit;font-size:28px;font-weight:700;color:inherit;background:transparent;border:none;border-bottom:1.5px solid currentColor;padding:2px 4px;outline:none}
+  .field input:focus{border-color:var(--sky)}
+  .field .cur{font-size:22px;font-weight:700;margin-left:auto;margin-right:4px;opacity:.6}
+  .field .cur + input{width:130px}
+  .field .calc{font-size:28px;font-weight:800}
+  .mid{display:flex;flex-direction:column;justify-content:space-around;text-align:center;color:var(--steel)}
+  .mid .d{font-size:34px;font-weight:800;letter-spacing:-.03em}
+  .mid .d input{width:46px;-moz-appearance:textfield;font:inherit;color:inherit;text-align:right;border:none;border-bottom:1.5px dashed var(--blue);background:transparent;outline:none}
+  .mid .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .results{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #c9d6dc;border-radius:6px;background:var(--white);flex:none}
+  .res{padding:14px 18px;border-right:1px solid #e3ebee}
+  .res .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .res .v{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--steel);margin-top:2px}
+  .res .s{font-size:11.5px;color:var(--mute)}
+  .res.proof{background:var(--blue);color:var(--white);border:none;border-radius:0 5px 5px 0}
+  .res.proof .k,.res.proof .s{color:rgba(255,255,255,.85)}
+  .res.proof .v{color:var(--white);font-size:22px;line-height:1.15;margin-top:4px}
+
+  .rproof{flex:none;display:grid;grid-template-columns:1.25fr repeat(5,1fr);background:var(--blue);color:var(--white);border-radius:6px}
+  .rproof > div{padding:14px 18px;border-left:1px solid rgba(255,255,255,.22)}
+  .rproof > div:first-child{border-left:none}
+  .rproof .rl{display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .rproof .rl b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .rproof .rl span{font-size:12.5px;opacity:.85;line-height:1.35}
+  .rproof .v{font-size:30px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .rproof .s{font-size:11.5px;opacity:.85;line-height:1.3;margin-top:2px}
+  .scale{font-size:15px;color:var(--steel);display:flex;gap:12px;align-items:center;flex:none}
+  .scale b{font-weight:800}
+  .scale .pill{background:var(--steel);color:var(--white);border-radius:3px;padding:4px 9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+
+  /* slide 4: proof of concept */
+  .poc{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;flex:1;min-height:0}
+  .box{background:var(--card-dark);border:1px solid var(--line-dark);border-radius:6px;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+  .box .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .eq{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+  .eq .term{background:var(--white);color:var(--steel);border-radius:6px;padding:14px 10px;text-align:center;flex:1}
+  .eq .term b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .eq .term span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel-700)}
+  .eq .op{font-size:24px;opacity:.7;flex:none}
+  .eq .term.total{background:var(--sky);}
+  .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .aud div{border:1px solid var(--line-dark);border-radius:5px;padding:16px 16px;font-size:15px;line-height:1.45}
+  .aud div b{display:block;font-size:15px;margin-bottom:3px}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;flex:1}
+  .metric{border:1px solid var(--line-dark);border-radius:5px;padding:22px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .metric .t{font-size:18px;font-weight:700;line-height:1.25}
+  .metric .t small{display:block;font-size:12px;font-weight:400;opacity:.7;margin-top:3px}
+  .metric .dir{font-size:30px;font-weight:800;color:var(--sky)}
+  .box{justify-content:flex-start}
+  .fmts{display:grid;grid-template-columns:auto auto minmax(200px,1fr);gap:22px;align-items:center}
+  .fm{display:flex;align-items:center;gap:12px;font-size:13px;opacity:.9}
+  .fm b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .frame{border:2px solid var(--sky);border-radius:4px;background:rgba(78,190,229,.12)}
+  .frame.v{width:54px;height:96px}.frame.h{width:150px;height:84px}
+  .fnote{font-size:15px;line-height:1.45;opacity:.85;border-left:1px solid var(--line-dark);padding-left:18px}
+  .path{margin-top:auto;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line-dark);padding-top:16px}
+  .pstep{flex:1;border:1px solid var(--line-dark);border-radius:5px;padding:10px 12px;font-size:14px;font-weight:700}
+  .pstep span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;margin-bottom:2px}
+  .pstep.on{background:var(--white);color:var(--steel);border-color:var(--white)}
+  .earn{flex:none;background:var(--white);color:var(--ink);border-radius:6px;padding:18px 22px}
+  .earn .lbl{color:var(--blue);font-weight:700;opacity:1}
+  .earn ol{margin:12px 0 0 20px;font-size:17px;line-height:1.6}
+
+  /* slide 5: next steps */
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1;margin-top:6px;position:relative;min-height:0}
+  .tl:before{content:"";position:absolute;left:48px;right:48px;top:48px;height:2px;background:#c9d6dc;z-index:0}
+  .ms{position:relative;z-index:1;background:var(--white);border:1px solid #c9d6dc;border-radius:6px;padding:24px 24px;display:flex;flex-direction:column}
+  .ms.now{border-color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
+  .dot{width:50px;height:50px;border-radius:50%;background:var(--white);border:2px solid #c9d6dc;display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--steel);position:relative;z-index:1}
+  .ms.now .dot{background:var(--blue);border-color:var(--blue);color:var(--white)}
+  .ms .when{margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .ms h4{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--steel);margin-top:4px;line-height:1.05}
+  .ms p{font-size:16px;line-height:1.45;color:var(--ink);margin-top:8px}
+  .ms .get{margin-top:auto;border:1px solid #c9d6dc;background:var(--steel-100);border-radius:5px;padding:12px 14px;font-size:15px;font-weight:700;color:var(--steel)}
+  .ms .get span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:3px}
+  .ms .who2{margin-top:10px;font-size:12.5px;color:var(--mute);margin-top:8px}
+  .ask{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:none}
+  .ask .card{background:var(--white);border:1px solid #c9d6dc;border-radius:6px;padding:18px 22px}
+  .ask .card .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .ask .card p{font-size:17px;line-height:1.45;margin-top:8px;color:var(--steel);font-weight:600}
+  .ask .card.cta{background:var(--steel);border:none}
+  .ask .card.cta .lbl{color:var(--sky)}
+  .ask .card.cta p{color:var(--white)}
+
+  /* click-through builds */
+  :root{--ease:cubic-bezier(.2,.75,.2,1)}
+  .slide .b{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease)}
+  .slide .b.in{opacity:1;transform:none;filter:none}
+  @keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  .slide.active .head h1{animation:rise .9s var(--ease) both}
+  .slide.active .head .sub{animation:rise .9s .15s var(--ease) both}
+  .slide.active .top{animation:rise .9s .05s var(--ease) both}
+  /* quote highlights draw in */
+  .qtext blockquote u{box-shadow:none;background:linear-gradient(var(--sky),var(--sky)) 0 100%/0% 3px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s .35s var(--ease)}
+  .quote.in blockquote u{background-size:100% 3px}
+  /* equation tiles land one by one */
+  .box.b .eq > *{opacity:0;transform:translateY(12px) scale(.94);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .box.b.in .eq > *{opacity:1;transform:none}
+  .box.b.in .eq > :nth-child(2){transition-delay:.08s}.box.b.in .eq > :nth-child(3){transition-delay:.16s}
+  .box.b.in .eq > :nth-child(4){transition-delay:.24s}.box.b.in .eq > :nth-child(5){transition-delay:.32s}
+  .box.b.in .eq > :nth-child(6){transition-delay:.40s}.box.b.in .eq > :nth-child(7){transition-delay:.48s}
+  .box.b.in .eq > :nth-child(8){transition-delay:.56s}.box.b.in .eq > :nth-child(9){transition-delay:.68s}
+  /* timeline draws across */
+  .tl:before{transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
+  .tl.lined:before{transform:scaleX(1)}
+
+  /* start cue on the opening slide */
+  #cue{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);pointer-events:none;transition:opacity .4s ease}
+  #cue:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sky);animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(78,190,229,.7)}100%{box-shadow:0 0 0 16px rgba(78,190,229,0)}}
+  body.started #cue,body.overview #cue{opacity:0}
+
+  /* progress bar */
+  #prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:6;background:rgba(255,255,255,.08)}
+  #prog i{display:block;height:100%;width:0;background:var(--sky);transition:width .5s var(--ease)}
+  body.lightbg #prog{background:rgba(10,51,96,.08)}
+  body.lightbg #prog i{background:var(--blue)}
+
+  /* overview grid (press O) */
+  .slide{transform-origin:0 0;transition:opacity .45s ease,transform .6s var(--ease),box-shadow .3s}
+  body.overview{background:#041729}
+  body.overview .slide{opacity:1;pointer-events:auto;cursor:pointer;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  body.overview .slide:hover{box-shadow:0 0 0 6px var(--sky),0 20px 50px rgba(0,0,0,.45)}
+  body.overview .slide.active{box-shadow:0 0 0 6px #fff,0 20px 50px rgba(0,0,0,.45)}
+  body.overview .slide *{pointer-events:none}
+  body.overview .slide .b,body.overview .box.b .eq > *{opacity:1;transform:none;filter:none;transition:none}
+  body.overview .slide .head h1,body.overview .slide .head .sub,body.overview .slide .top{animation:none}
+  body.overview .tl:before{transform:scaleX(1)}
+  body.overview .qtext blockquote u{background-size:100% 3px}
+  body.overview #dots,body.overview #prog{opacity:0}
+
+
+  /* nav */
+  #dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:5}
+  #dots button{width:9px;height:9px;border-radius:5px;border:1.5px solid rgba(255,255,255,.7);background:transparent;cursor:pointer;transition:height .2s}
+  #dots button.on{background:#fff;height:26px}
+  body.lightbg #dots button{border-color:var(--steel)}
+  body.lightbg #dots button.on{background:var(--steel)}
+  #hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);z-index:5;pointer-events:none}
+  body.lightbg #hint{color:rgba(10,51,96,.45)}
+
+  input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+  @media (prefers-reduced-motion: reduce){.slide,.slide .b,.box.b .eq > *,.tl:before{transition:none!important;filter:none!important}.slide.active .head h1,.slide.active .head .sub,.slide.active .top{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 01 WHAT WE HEARD -->
+  <section class="slide dark active" data-n="1">
+    <div class="top">
+      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
+      <div class="tag">Account POV</div>
+    </div>
+    <div class="head">
+      <h1>What we heard.</h1>
+      <div class="sub">Three signals from Progressive's own leaders, in their words.</div>
+    </div>
+    <div class="body">
+      <div id="cue">Click to begin</div>
+      <div class="quote b">
+        <div class="who photo" style="background-image:url(img/dillon.jpg)"><div class="nm">Matt Dillon</div></div>
+        <div class="qtext">
+          <blockquote>“Progressive has always embraced innovation and technology to <u>expand our creative teams’ ability</u> to tell fresh, compelling stories.”</blockquote>
+          <div class="ctx">On “Drive Like an Animal”: “AI is an exciting tool that adds to our ability to innovate, but it’s just that—a tool.”</div>
+          <div class="by"><b>Matt Dillon</b> · Business Leader, Creative Development, Ninety6 · <a href="https://progressive.mediaroom.com/2025-11-03-Progressive-Insurance-R-Imagines-a-World-Where-Animals-Rule-the-Road" target="_blank" rel="noopener">Progressive release, Nov 3, 2025</a></div>
+        </div>
+        <div class="sig"><div class="n">01</div><div class="l">More creative<br>capacity</div></div>
+      </div>
+      <div class="quote b">
+        <div class="who photo" style="background-image:url(img/walsh.jpg)"><div class="nm">Meghan Walsh</div></div>
+        <div class="qtext">
+          <blockquote>“AI was going to allow us to <u>get it out the door faster</u> and meet our goals financially the right way.”</blockquote>
+          <div class="ctx">On “Drive Like an Animal”: shelved in 2024 for time and budget, then made with AI a year later. “It moved the needle for us from a business perspective.”</div>
+          <div class="by"><b>Meghan Walsh</b> · VP, Business Leader, Integrated Marketing · <a href="https://www.marketingdive.com/news/how-progressive-balances-ai-use-with-authenticity-as-scrutiny-persists/813339" target="_blank" rel="noopener">Marketing Dive, Feb 27, 2026</a></div>
+        </div>
+        <div class="sig"><div class="n">02</div><div class="l">Speed and<br>budget</div></div>
+      </div>
+      <div class="quote b">
+        <div class="who photo" style="background-image:url(img/griffith.jpg)"><div class="nm">Tricia Griffith</div></div>
+        <div class="qtext">
+          <blockquote>Progressive will keep advertising to support growth “<u>as long as that spend remains efficient</u>.”</blockquote>
+          <div class="ctx">Direct advertising spend is up, with new customers acquired only within target economics.</div>
+          <div class="by"><b>Tricia Griffith</b> · President &amp; CEO · Q3 2026 earnings call · <a href="https://www.nasdaq.com/articles/progressive-q3-earnings-call-highlights" target="_blank" rel="noopener">Nasdaq</a></div>
+        </div>
+        <div class="sig"><div class="n">03</div><div class="l">Efficient<br>growth</div></div>
+      </div>
+      <div class="pressure b">
+        <div class="lbl">The pressure underneath</div>
+        <div class="chip">More direct spend</div><span class="arrow">→</span>
+        <div class="chip">~4,000 live Meta ads</div><span class="arrow">→</span>
+        <div class="chip">More versions</div><span class="arrow">→</span>
+        <div class="chip">More review load</div>
+        <div class="note">Meta Ad Library via <a href="https://admakeai.com/advertisers/progressive" target="_blank" rel="noopener">AdMakeAI</a>, Dec 2026. Launches arrive in waves of 400–580 a week, then near zero.</div>
+      </div>
+      <div class="thesis b">
+        <div class="lbl">Our thesis</div>
+        <div>
+          <h2>Tell your story. Keep the spend efficient. Get it out the door faster.</h2>
+          <p>Runway helps Progressive ship fresh versions of your best ads every week, turn one approved asset into every format and season, and cut brand and legal review rounds, all on your brand, with your people signing off.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span class="src">Sources linked with each quote and stat</span><span>01 / 05</span></div>
+  </section>
+
+  <!-- 02 WHERE RUNWAY FITS -->
+  <section class="slide dark" data-n="2">
+    <div class="top">
+      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
+      <div class="tag">Use cases</div>
+    </div>
+    <div class="head">
+      <h1>Where Runway fits.</h1>
+      <div class="sub">Not a new strategy. A faster way to produce, test and approve the creative behind the strategy you already run.</div>
+    </div>
+    <div class="body">
+      <div class="ucs">
+        <div class="uc b">
+          <div class="num"><span>Multiply winners</span><b>01</b></div>
+          <h3>We can’t get fresh versions out the door fast enough.</h3>
+          <div class="row"><div class="k">Why it hurts</div><div class="v">Dynamic creative needs a steady supply of new versions. Tired ads push cost per quote up.</div></div>
+          <div class="row"><div class="k">Today</div><div class="v">Designers and agencies build variants by hand, so new ads ship in waves.</div></div>
+          <div class="row rw"><div class="k">Runway</div><div class="v">Runway Ads builds on-brand variants from your top Meta and Google ads, adds motion to stills, and localizes into Spanish.</div></div>
+          <div class="row out"><div class="k">Outcome</div><div class="v">More tests on the same budget. Lower cost per quote, more quote starts.</div></div>
+          <div class="persona">For Integrated + Performance Marketing</div>
+        </div>
+        <div class="uc b">
+          <div class="num"><span>Every placement</span><b>02</b></div>
+          <h3>Every format and season means another re-edit or reshoot.</h3>
+          <div class="row"><div class="k">Why it hurts</div><div class="v">Each campaign needs 9:16, 1:1 and 16:9, plus seasonal and regional cuts.</div></div>
+          <div class="row"><div class="k">Today</div><div class="v">Ninety6 and partner agencies re-edit, or go back to set and reshoot.</div></div>
+          <div class="row rw"><div class="k">Runway</div><div class="v">Edit Studio with Aleph 2.0 expands the frame and changes setting or season, while talent and product stay the same.</div></div>
+          <div class="row out"><div class="k">Outcome</div><div class="v">Faster time to launch, more assets per campaign, lower cost per asset.</div></div>
+          <div class="persona">For Ninety6 Creative Development</div>
+        </div>
+        <div class="uc b">
+          <div class="num"><span>Brand-safe at scale</span><b>03</b></div>
+          <h3>Every new version is another round of brand and legal review.</h3>
+          <div class="row"><div class="k">Why it hurts</div><div class="v">Every claim and disclaimer gets checked again, on every version.</div></div>
+          <div class="row"><div class="k">Today</div><div class="v">Manual checks on each asset and several rounds of revisions.</div></div>
+          <div class="row rw"><div class="k">Runway</div><div class="v">Brand Kits hold your logo, voice and legal rules. Workflows turn approved steps into a two-field tool for Ninety6. People sign off.</div></div>
+          <div class="row out"><div class="k">Outcome</div><div class="v">Fewer review rounds, consistent brand, every asset human-approved.</div></div>
+          <div class="persona">For Ninety6 + Legal and Compliance</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Use cases are hypotheses to confirm together in discovery</span><span>02 / 05</span></div>
+  </section>
+
+  <!-- 03 MEASURING IMPACT -->
+  <section class="slide light" data-n="3">
+    <div class="top">
+      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
+      <div class="tag">Impact check</div>
+    </div>
+    <div class="head">
+      <h1>Measuring impact.</h1>
+      <div class="sub">Today's process beside a Runway-assisted one, for a single campaign. Every number is editable. Swap in Progressive's own figures live.</div>
+    </div>
+    <div class="body">
+      <div class="roi b">
+        <div class="panel base">
+          <div class="ph"><h3>Today</h3><span>Starting baseline</span></div>
+          <div class="field"><div class="fl">Days to an approved asset<small>Days</small></div><input id="b_days" type="number" value="12" min="0"></div>
+          <div class="field"><div class="fl">Cost per approved asset<small>$ per asset</small></div><span class="cur">$</span><input id="b_cost" type="number" value="2500" min="0"></div>
+          <div class="field"><div class="fl">Assets per campaign<small>Approved assets</small></div><input id="b_assets" type="number" value="18" min="0"></div>
+          <div class="field"><div class="fl">Campaign production cost<small>Calculated</small></div><div class="calc" id="b_total">$45K</div></div>
+        </div>
+        <div class="mid">
+          <div><div class="d">−<input id="p_time" type="number" value="40" min="0" max="95">%</div><div class="k">Faster</div></div>
+          <div><div class="d">−<input id="p_cost" type="number" value="40" min="0" max="95">%</div><div class="k">Cost per asset</div></div>
+          <div><div class="d" id="cap">+67%</div><div class="k">Capacity, same budget</div></div>
+          <div><div class="d" id="gross">$18K</div><div class="k">Gross savings</div></div>
+        </div>
+        <div class="panel run">
+          <div class="ph"><h3>With Runway</h3><span>Illustrative</span></div>
+          <div class="field"><div class="fl">Days to an approved asset<small>Days</small></div><div class="calc" id="r_days">7.2</div></div>
+          <div class="field"><div class="fl">Cost per approved asset<small>$ per asset</small></div><div class="calc" id="r_cost">$1,500</div></div>
+          <div class="field"><div class="fl">Same campaign output<small>Approved assets</small></div><div class="calc" id="r_assets">18</div></div>
+          <div class="field"><div class="fl">Runway investment<small>Placeholder · scoped together</small></div><span class="cur">$</span><input id="r_inv" type="number" value="10000" min="0"></div>
+        </div>
+      </div>
+      <div class="results b">
+        <div class="res"><div class="k">Production savings</div><div class="v" id="o_sav">$18K</div><div class="s">before Runway investment</div></div>
+        <div class="res"><div class="k">Net value</div><div class="v" id="o_net">$8K</div><div class="s">savings less investment</div></div>
+        <div class="res"><div class="k">Return</div><div class="v" id="o_roi">80%</div><div class="s">net value ÷ investment</div></div>
+        <div class="res"><div class="k">Time back</div><div class="v" id="o_days">4.8</div><div class="s">days saved per asset</div></div>
+      </div>
+      <div class="rproof b">
+        <div class="rl"><b>Runway runs this on itself</b><span>Runway Ads on Runway’s own paid program, since July 2026</span></div>
+        <div class="rs"><div class="v">$100M+</div><div class="s">additional ARR from performance marketing</div></div>
+        <div class="rs"><div class="v">77 → ~900</div><div class="s">ads per week</div></div>
+        <div class="rs"><div class="v">2x</div><div class="s">return on ad spend</div></div>
+        <div class="rs"><div class="v">+34%</div><div class="s">conversion</div></div>
+        <div class="rs"><div class="v">−41%</div><div class="s">cost per subscriber</div></div>
+      </div>
+      <div class="scale b"><span class="pill">For context</span><span>Progressive spent nearly <b>$3.5B</b> on advertising in 2024. Even small gains in creative efficiency matter at that scale.</span></div>
+    </div>
+    <div class="foot"><span class="src">Sensitivity model, not a Progressive forecast · Ad spend: <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/3/progressives-advertising-expenditure-hits-record-high-in-2024-88020488" target="_blank" rel="noopener">S&amp;P Global, 2024</a> · Runway results self-reported: <a href="https://runway.com/product/ads" target="_blank" rel="noopener">Runway Ads page</a>, <a href="https://runway.com/news/company-news/introducing-runway-ads" target="_blank" rel="noopener">launch post, Sep 30, 2026</a></span><span>03 / 05</span></div>
+  </section>
+
+  <!-- 04 PROVE IT -->
+  <section class="slide dark" data-n="4">
+    <div class="top">
+      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
+      <div class="tag">Proof of concept</div>
+    </div>
+    <div class="head">
+      <h1>Prove it on one campaign.</h1>
+      <div class="sub">Start small, on your own assets and Brand Kit. Measure against how you work today.</div>
+    </div>
+    <div class="body">
+      <div class="poc">
+        <div class="box b">
+          <div class="lbl">Scope: one Snapshot campaign</div>
+          <div class="eq">
+            <div class="term"><b>1</b><span>Campaign</span></div><span class="op">×</span>
+            <div class="term"><b>3</b><span>Audiences</span></div><span class="op">×</span>
+            <div class="term"><b>3</b><span>Hooks</span></div><span class="op">×</span>
+            <div class="term"><b>2</b><span>Formats</span></div><span class="op">=</span>
+            <div class="term total"><b data-count="18" data-delay="700">18</b><span>Assets</span></div>
+          </div>
+          <div class="aud">
+            <div><b>National</b>English, general market, the current Snapshot spot</div>
+            <div><b>US Hispanic</b>Spanish versions, building on the Spanish Snapshot ads already live</div>
+            <div><b>Regional</b>Weather, roads and seasons matched to key states</div>
+          </div>
+          <div class="lbl" style="margin-top:4px">Formats</div>
+          <div class="fmts">
+            <div class="fm"><div class="frame v"></div><div><b>9:16</b>Reels, Stories, TikTok</div></div>
+            <div class="fm"><div class="frame h"></div><div><b>16:9</b>YouTube, connected TV</div></div>
+            <div class="fnote">Every asset built on your Brand Kit, and human-approved before launch.</div>
+          </div>
+          <div class="path">
+            <div class="pstep on"><span>Prove</span>One campaign</div><span class="arrow">→</span>
+            <div class="pstep"><span>Land</span>Ninety6</div><span class="arrow">→</span>
+            <div class="pstep"><span>Expand</span>Performance Marketing</div><span class="arrow">→</span>
+            <div class="pstep"><span>Scale</span>Across teams</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="box b" style="flex:1">
+            <div class="lbl">How we'd measure it</div>
+            <div class="metrics">
+              <div class="metric"><div class="t">Time to an approved asset<small>Brief to sign-off</small></div><div class="dir">↓</div></div>
+              <div class="metric"><div class="t">Cost per approved asset<small>All-in production</small></div><div class="dir">↓</div></div>
+              <div class="metric"><div class="t">Review rounds<small>Brand and legal passes</small></div><div class="dir">↓</div></div>
+              <div class="metric"><div class="t">Cost per quote<small>In-market test vs. control</small></div><div class="dir">↓</div></div>
+            </div>
+          </div>
+          <div class="earn b">
+            <div class="lbl" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">What earns the next step</div>
+            <ol>
+              <li>Agree the baseline and success criteria with your team up front.</li>
+              <li>Run the same brief both ways: today's process and Runway-assisted.</li>
+              <li>Review results together, then decide on a land with Ninety6.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Proof of concept, then land with Ninety6, expand to Performance Marketing, scale across teams</span><span>04 / 05</span></div>
+  </section>
+
+  <!-- 05 NEXT STEPS -->
+  <section class="slide light" data-n="5">
+    <div class="top">
+      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
+      <div class="tag">Recommended next steps</div>
+    </div>
+    <div class="head">
+      <h1>Recommended next steps.</h1>
+      <div class="sub">A plan that respects the holidays and gets to a decision in January.</div>
+    </div>
+    <div class="body">
+      <div class="tl">
+        <div class="ms now b"><div class="dot">1</div><div class="when">Today · Dec 7</div><h4>Discovery and demo</h4><p>Align on goals, problems and the use cases that matter most.</p><div class="get"><span>You get</span>Shared view of goals and fit</div><div class="who2">Integrated Marketing · Ninety6</div></div>
+        <div class="ms b"><div class="dot">2</div><div class="when">Week of Dec 14</div><h4>Scoping and use-case review</h4><p>Choose the campaign. You share two recent Snapshot ads and your brand guidelines.</p><div class="get"><span>You get</span>Agreed scope and success criteria</div><div class="who2">Ninety6 · Performance Marketing · Legal</div></div>
+        <div class="ms b"><div class="dot">3</div><div class="when">Week of Jan 4</div><h4>Proof of concept review</h4><p>18 assets built on your Brand Kit, measured against today's baseline.</p><div class="get"><span>You get</span>Results vs. today's baseline</div><div class="who2">Integrated Marketing · Ninety6</div></div>
+        <div class="ms b"><div class="dot">4</div><div class="when">Week of Jan 11</div><h4>Proposal review</h4><p>Scope, pricing and rollout plan for the land with Ninety6.</p><div class="get"><span>You get</span>A go or no-go decision in January</div><div class="who2">Integrated Marketing · Procurement</div></div>
+      </div>
+      <div class="ask b">
+        <div class="card">
+          <div class="lbl">To get this right</div>
+          <p>Who else should join the scoping call? And how does your team usually evaluate and approve new creative technology?</p>
+        </div>
+        <div class="card cta">
+          <div class="lbl">Proposed next step</div>
+          <p>Book the scoping call for the week of Dec 14, and send over two Snapshot ads and your brand guidelines.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Prepared by Mitchell Vickers · Account POV for Progressive</span><span>05 / 05</span></div>
+  </section>
+
+</div>
+<nav id="dots" aria-label="Slides"></nav>
+<div id="prog"><i></i></div>
+<div id="hint">Click or → to advance · ← back · O overview · F full screen</div>
+
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  let cur = 0;
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    stage.style.transform = `scale(${s}) translate(-50%,-50%)`;
+    stage.style.transformOrigin = '0 0';
+    stage.style.left = '50%'; stage.style.top = '50%';
+    stage.style.transform = `translate(${-800*s}px,${-450*s}px) scale(${s})`;
+  }
+  slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+  let step = 0;
+  const builds = i => [...slides[i].querySelectorAll('.b')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countIn(root){
+    root.querySelectorAll('[data-count]').forEach(el=>{
+      const to = +el.dataset.count, delay = +(el.dataset.delay||0), dec = +(el.dataset.dec||0);
+      const fmt = v => dec ? v.toFixed(dec) : Math.round(v);
+      if (reduce) { el.textContent = fmt(to); return; }
+      const id = (el._cid = (el._cid||0)+1);
+      el.textContent = fmt(0);
+      const t0 = performance.now() + delay, dur = 1100;
+      const tick = now => {
+        if (el._cid !== id) return;
+        const k = Math.min(1, Math.max(0, (now - t0)/dur));
+        el.textContent = fmt(to * (1 - Math.pow(1-k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  const total = slides.reduce((n,_,i)=>n + builds(i).length + 1, 0);
+  function paint(){
+    const bs = builds(cur);
+    bs.forEach((b,j)=>{
+      const on = j < step, was = b.classList.contains('in');
+      b.classList.toggle('in', on);
+      if (on && !was) countIn(b);
+    });
+    const tl = slides[cur].querySelector('.tl');
+    if (tl) tl.classList.toggle('lined', step > 0);
+    document.body.classList.toggle('started', cur > 0 || step > 0);
+    slides.forEach((s,j)=>s.classList.toggle('done', j===cur && step >= builds(cur).length));
+    let pos = step; for (let i=0;i<cur;i++) pos += builds(i).length + 1;
+    document.querySelector('#prog i').style.width = (pos/(total-1)*100) + '%';
+  }
+  function go(i, atEnd){
+    cur = Math.max(0, Math.min(slides.length-1, i));
+    step = atEnd ? builds(cur).length : 0;
+    slides.forEach((s,j)=>{
+      s.classList.toggle('active', j===cur);
+      if (j!==cur) s.querySelectorAll('.b').forEach(b=>b.classList.toggle('in', j<cur));
+    });
+    [...dots.children].forEach((d,j)=>d.classList.toggle('on', j===cur));
+    document.body.classList.toggle('lightbg', slides[cur].classList.contains('light'));
+    countIn(slides[cur].querySelector('.head'));
+    paint();
+    try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
+  }
+  function next(){
+    if (step < builds(cur).length) { step++; paint(); }
+    else if (cur < slides.length-1) go(cur+1);
+  }
+  function prev(){
+    if (step > 0) { step--; paint(); }
+    else if (cur > 0) go(cur-1, true);
+  }
+  // overview grid: all five slides at a glance
+  let over = false;
+  function layoutOverview(){
+    const k = .31, w = 1600*k, h = 900*k, gx = (1600 - 3*w)/4, gy = 36;
+    const top = (900 - (2*h + gy))/2;
+    slides.forEach((s,i)=>{
+      const row = i < 3 ? 0 : 1, inRow = row ? 2 : 3, col = row ? i-3 : i;
+      const left = (1600 - (inRow*w + (inRow-1)*gx))/2 + col*(w+gx);
+      s.style.transform = over ? `translate(${left}px,${top + row*(h+gy)}px) scale(${k})` : '';
+    });
+  }
+  function overview(on){
+    over = on;
+    document.body.classList.toggle('overview', on);
+    layoutOverview();
+  }
+  document.addEventListener('keydown', e=>{
+    if (e.target.tagName === 'INPUT') return;
+    const key = e.key.toLowerCase();
+    if (key === 'o' || (key === 'escape' && over)) { e.preventDefault(); overview(!over); return; }
+    if (key === 'f') { e.preventDefault(); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); return; }
+    if (over) { if (key === 'enter') overview(false); return; }
+    if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  });
+  stage.addEventListener('click', e=>{
+    if (over) { const s = e.target.closest('.slide'); if (s) { overview(false); go(slides.indexOf(s)); } return; }
+    if (e.target.closest('input,a,button')) return;
+    next();
+  });
+  window.addEventListener('resize', fit);
+  fit();
+  const fromHash = () => { const n = parseInt((location.hash||'').slice(1),10); return isNaN(n) ? 0 : n-1; };
+  go(fromHash());
+  window.addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) go(i); });
+
+  // ROI model
+  const $ = id => document.getElementById(id);
+  const money = v => {
+    const a = Math.abs(v), sign = v < 0 ? '−' : '';
+    if (a >= 1e6) return sign + '$' + (a/1e6).toFixed(1).replace(/\.0$/,'') + 'M';
+    if (a >= 1e3) return sign + '$' + (a/1e3).toFixed(1).replace(/\.0$/,'') + 'K';
+    return sign + '$' + Math.round(a).toLocaleString();
+  };
+  function calc(){
+    const days = +$('b_days').value || 0, cost = +$('b_cost').value || 0, n = +$('b_assets').value || 0;
+    const pt = Math.min(95, Math.max(0, +$('p_time').value || 0))/100;
+    const pc = Math.min(95, Math.max(0, +$('p_cost').value || 0))/100;
+    const inv = +$('r_inv').value || 0;
+    const base = cost*n, rcost = cost*(1-pc), run = rcost*n, sav = base-run, net = sav-inv;
+    $('b_total').textContent = money(base);
+    $('r_days').textContent = (+(days*(1-pt)).toFixed(1)).toString();
+    $('r_cost').textContent = '$' + Math.round(rcost).toLocaleString();
+    $('r_assets').textContent = n;
+    $('cap').textContent = pc < 1 ? '+' + Math.round((1/(1-pc)-1)*100) + '%' : '—';
+    $('gross').textContent = money(sav);
+    $('o_sav').textContent = money(sav);
+    $('o_net').textContent = money(net);
+    $('o_roi').textContent = inv > 0 ? Math.round(net/inv*100) + '%' : '—';
+    $('o_days').textContent = (+(days*pt).toFixed(1)).toString();
+  }
+  document.querySelectorAll('input').forEach(i=>i.addEventListener('input', calc));
+  calc();
+})();
+</script>
+</body>
+</html>
