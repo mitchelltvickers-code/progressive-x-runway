@@ -86,9 +86,27 @@
 
   /* slide 2: use cases */
   .ucs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;flex:1;min-height:0}
-  .ucs .uc{padding:32px 36px 22px;gap:15px}
-  .ucs .uc h3{font-size:40px}
-  .ucs .row{grid-template-columns:130px 1fr;font-size:19px;padding-top:14px}
+  .slide[data-n="2"] .body{gap:12px;margin-top:16px}
+  .ucs .uc{padding:22px 28px 18px;gap:10px}
+  .ucs .uc h3{font-size:28px;margin-bottom:2px}
+  .ucs .row{grid-template-columns:124px 1fr;font-size:17px;line-height:1.4;padding-top:11px}
+  .preview{font-size:16px;line-height:1.4;opacity:.9;flex:none}
+  .brandkit{font-size:15px;opacity:.85;flex:none;padding-left:2px}
+  .brandkit:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sky-300);margin-right:10px;vertical-align:1px}
+  .row.cost .v{display:flex;flex-direction:column;gap:6px}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ba .m{background:rgba(255,255,255,.06);border:1px solid var(--line-dark);border-radius:5px;padding:9px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .ba b{font-size:20px;font-weight:800;letter-spacing:-.02em;opacity:.7}
+  .ba b.r{color:var(--sky-300);opacity:1}
+  .ba i{font-style:normal;opacity:.6}
+  .ba em{flex-basis:100%;font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:2px}
+  .ill{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+  .flow{display:flex;align-items:stretch;gap:0;border:1px solid var(--line-dark);border-radius:6px;overflow:hidden;flex:none}
+  .flow .lbl{background:var(--white);color:var(--steel);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:8px 18px;display:flex;align-items:center;width:170px}
+  .step{flex:1;padding:8px 16px;border-left:1px solid var(--line-dark)}
+  .step .s{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+  .step .t{font-size:16px;font-weight:700;margin-top:2px}
+  .step .d{font-size:12.5px;opacity:.75;margin-top:2px}
   .uc{background:var(--card-dark);border:1px solid var(--line-dark);border-radius:6px;padding:26px 26px 20px;display:flex;flex-direction:column;gap:13px}
   .uc .num{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
   .uc .num b{font-size:30px;letter-spacing:-.03em;opacity:1}
@@ -263,14 +281,14 @@
 <body>
 <div id="stage">
 
-  <!-- 01 WHAT WE HEARD -->
+  <!-- 01 WHY I REACHED OUT -->
   <section class="slide dark active" data-n="1">
     <div class="top">
       <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
       <div class="tag">Account POV</div>
     </div>
     <div class="head">
-      <h1>What we heard.</h1>
+      <h1>Why I reached out.</h1>
       <div class="sub">Three signals from Progressive's own leaders, in their words.</div>
     </div>
     <div class="body">
@@ -318,7 +336,7 @@
         </div>
       </div>
     </div>
-    <div class="foot"><span class="src">Sources linked with each quote and stat</span><span>01 / 04</span></div>
+    <div class="foot"><span class="src">Sources linked with each quote and stat</span><span>01 / 05</span></div>
   </section>
 
   <!-- 02 WHERE RUNWAY FITS -->
@@ -332,35 +350,143 @@
       <div class="sub">Not a new strategy. A faster way to produce, test and approve the creative behind the strategy you already run.</div>
     </div>
     <div class="body">
+      <p class="preview">Two places Runway fits: getting more from your winning ads, and adapting one asset to every placement and season. For both, the outcome is more tested creative, faster, at a lower cost per asset.</p>
       <div class="ucs">
         <div class="uc b">
           <div class="num"><span>Multiply winners</span><b>01</b></div>
           <h3>We can’t get fresh versions out the door fast enough.</h3>
-          <div class="row"><div class="k">Why it hurts</div><div class="v">Dynamic creative needs a steady supply of new versions. Tired ads push cost per quote up.</div></div>
-          <div class="row"><div class="k">Today</div><div class="v">Designers and agencies build variants by hand, so new ads ship in waves.</div></div>
-          <div class="row rw"><div class="k">Runway</div><div class="v">Runway Ads builds on-brand variants from your top Meta and Google ads, adds motion to stills, and localizes into Spanish. Once Ninety6 likes this flow, they can save it as a Workflow so anyone on the team can run it.</div></div>
-          <div class="row out"><div class="k">Outcome</div><div class="v">More tests on the same budget. Lower cost per quote, more quote starts.</div></div>
-          <div class="persona">For Integrated + Performance Marketing</div>
+          <div class="row"><div class="k">Today</div><div class="v">Designers and agencies build variants by hand, in waves.</div></div>
+          <div class="row"><div class="k">The problem</div><div class="v">Tired ads push cost per quote up, and new versions can’t keep pace.</div></div>
+          <div class="row cost"><div class="k">The cost</div><div class="v"><div class="ba">
+            <div class="m"><b><span class="sd0">12</span> days</b><i>→</i><b class="r"><span class="sd1">7.2</span> days</b><em>to an approved asset</em></div>
+            <div class="m"><b><span class="sc0">$2,500</span></b><i>→</i><b class="r"><span class="sc1">$1,500</span></b><em>per approved asset</em></div>
+          </div><div class="ill">Illustrative, swap in your numbers</div></div></div>
+          <div class="row rw"><div class="k">With Runway</div><div class="v">Runway Ads + Agent build on-brand variants from your top Meta and Google ads, including Spanish.</div></div>
+          <div class="row out"><div class="k">Outcome</div><div class="v">More tests on the same budget. Lower cost per quote.</div></div>
         </div>
         <div class="uc b">
           <div class="num"><span>Every placement</span><b>02</b></div>
-          <h3>Every format and season means another re-edit or reshoot.</h3>
-          <div class="row"><div class="k">Why it hurts</div><div class="v">Each campaign needs 9:16, 1:1 and 16:9, plus seasonal and regional cuts.</div></div>
-          <div class="row"><div class="k">Today</div><div class="v">Ninety6 and partner agencies re-edit, or go back to set and reshoot.</div></div>
-          <div class="row rw"><div class="k">Runway</div><div class="v">Edit Studio with Aleph 2.0 expands the frame and changes setting or season, while talent and product stay the same.</div></div>
+          <h3>Every format and season means another re-edit.</h3>
+          <div class="row"><div class="k">Today</div><div class="v">Ninety6 and partner agencies re-edit each cut, or go back to set.</div></div>
+          <div class="row"><div class="k">The problem</div><div class="v">Every campaign needs 9:16, 1:1 and 16:9, plus seasonal and regional cuts.</div></div>
+          <div class="row cost"><div class="k">The cost</div><div class="v"><div class="ba">
+            <div class="m"><b><span class="sd0">12</span> days</b><i>→</i><b class="r"><span class="sd1">7.2</span> days</b><em>to an approved asset</em></div>
+            <div class="m"><b><span class="sc0">$2,500</span></b><i>→</i><b class="r"><span class="sc1">$1,500</span></b><em>per approved asset</em></div>
+          </div><div class="ill">Illustrative, swap in your numbers</div></div></div>
+          <div class="row rw"><div class="k">With Runway</div><div class="v">Edit Studio with Aleph 2.0 reframes and changes setting or season. Talent and product stay the same.</div></div>
           <div class="row out"><div class="k">Outcome</div><div class="v">Faster time to launch, more assets per campaign, lower cost per asset.</div></div>
-          <div class="persona">For Ninety6 Creative Development</div>
+        </div>
+      </div>
+      <p class="brandkit">Both built on your Brand Kit: your colors, voice and legal rules are built in, and your team approves before anything goes live.</p>
+      <div class="flow">
+        <div class="lbl">In today's demo</div>
+        <div class="step"><div class="s">01 · Multiply</div><div class="t">Runway Ads</div><div class="d">A live Snapshot ad, 20 ways, incl. Spanish</div></div>
+        <div class="step"><div class="s">02 · Adapt</div><div class="t">Edit Studio · Aleph 2.0</div><div class="d">Vertical to 16:9, 1:1 and holiday</div></div>
+        <div class="step"><div class="s">03 · Repeat</div><div class="t">Workflows</div><div class="d">Save the approved flow so anyone on Ninety6 can run it</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Use cases are hypotheses to confirm together in discovery</span><span>02 / 05</span></div>
+  </section>
+
+  <!-- 03 PROVE IT -->
+  <section class="slide dark" data-n="3">
+    <div class="top">
+      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
+      <div class="tag">Proof of concept</div>
+    </div>
+    <div class="head">
+      <h1>Prove it on one campaign.</h1>
+      <div class="sub">Start small, on your own assets and Brand Kit. Measure against how you work today.</div>
+    </div>
+    <div class="body">
+      <div class="poc">
+        <div class="box b">
+          <div class="lbl">Scope: one Snapshot campaign</div>
+          <div class="eq">
+            <div class="term"><b>1</b><span>Campaign</span></div><span class="op">×</span>
+            <div class="term"><b>3</b><span>Audiences</span></div><span class="op">×</span>
+            <div class="term"><b>3</b><span>Hooks</span></div><span class="op">×</span>
+            <div class="term"><b>2</b><span>Formats</span></div><span class="op">=</span>
+            <div class="term total"><b data-count="18" data-delay="700">18</b><span>Assets</span></div>
+          </div>
+          <div class="aud">
+            <div><b>National</b>English, general market, the current Snapshot spot</div>
+            <div><b>US Hispanic</b>Spanish versions, building on the Spanish Snapshot ads already live</div>
+            <div><b>Regional</b>Weather, roads and seasons matched to key states</div>
+          </div>
+          <div class="lbl" style="margin-top:4px">Formats</div>
+          <div class="fmts">
+            <div class="fm"><div class="frame v"></div><div><b>9:16</b>Reels, Stories, TikTok</div></div>
+            <div class="fm"><div class="frame h"></div><div><b>16:9</b>YouTube, connected TV</div></div>
+            <div class="fnote">Every asset built on your Brand Kit, and human-approved before launch.</div>
+          </div>
+          <div class="path">
+            <div class="pstep on"><span>Prove</span>One campaign</div><span class="arrow">→</span>
+            <div class="pstep"><span>Land</span>Ninety6</div><span class="arrow">→</span>
+            <div class="pstep"><span>Expand</span>Performance Marketing</div><span class="arrow">→</span>
+            <div class="pstep"><span>Scale</span>Across teams</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="box b" style="flex:1">
+            <div class="lbl">How we'd measure it</div>
+            <div class="metrics">
+              <div class="metric"><div class="t">Time to an approved asset<small>Brief to sign-off</small></div><div class="dir">↓</div></div>
+              <div class="metric"><div class="t">Cost per approved asset<small>All-in production</small></div><div class="dir">↓</div></div>
+              <div class="metric"><div class="t">Review rounds<small>Brand and legal passes</small></div><div class="dir">↓</div></div>
+              <div class="metric"><div class="t">Cost per quote<small>In-market test vs. control</small></div><div class="dir">↓</div></div>
+            </div>
+          </div>
+          <div class="earn b">
+            <div class="lbl" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">What earns the next step</div>
+            <ol>
+              <li>Agree the baseline and success criteria with your team up front.</li>
+              <li>Run the same brief both ways: today's process and Runway-assisted.</li>
+              <li>Review results together, then decide on a land with Ninety6.</li>
+            </ol>
+          </div>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Use cases are hypotheses to confirm together in discovery</span><span>02 / 04</span></div>
+    <div class="foot"><span>Proof of concept, then land with Ninety6, expand to Performance Marketing, scale across teams</span><span>03 / 05</span></div>
   </section>
 
-  <!-- 03 MEASURING IMPACT -->
-  <section class="slide light" data-n="3">
+  <!-- 04 NEXT STEPS -->
+  <section class="slide light" data-n="4">
     <div class="top">
       <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
-      <div class="tag">Impact check</div>
+      <div class="tag">Recommended next steps</div>
+    </div>
+    <div class="head">
+      <h1>Recommended next steps.</h1>
+      <div class="sub">A plan that respects the holidays and gets to a decision in January.</div>
+    </div>
+    <div class="body">
+      <div class="tl">
+        <div class="ms now b"><div class="dot">1</div><div class="when">Today · Dec 7</div><h4>Discovery and demo</h4><p>Align on goals, problems and the use cases that matter most.</p><div class="get"><span>You get</span>Shared view of goals and fit</div><div class="who2">Integrated Marketing · Ninety6</div></div>
+        <div class="ms b"><div class="dot">2</div><div class="when">Week of Dec 14</div><h4>Scoping and use-case review</h4><p>Choose the campaign. You share two recent Snapshot ads and your brand guidelines.</p><div class="get"><span>You get</span>Agreed scope and success criteria</div><div class="who2">Ninety6 · Performance Marketing · Legal</div></div>
+        <div class="ms b"><div class="dot">3</div><div class="when">Week of Jan 4</div><h4>Proof of concept review</h4><p>18 assets built on your Brand Kit, measured against today's baseline.</p><div class="get"><span>You get</span>Results vs. today's baseline</div><div class="who2">Integrated Marketing · Ninety6</div></div>
+        <div class="ms b"><div class="dot">4</div><div class="when">Week of Jan 11</div><h4>Proposal review</h4><p>Scope, pricing and rollout plan for the land with Ninety6.</p><div class="get"><span>You get</span>A go or no-go decision in January</div><div class="who2">Integrated Marketing · Procurement</div></div>
+      </div>
+      <div class="ask b">
+        <div class="card">
+          <div class="lbl">To get this right</div>
+          <p>Who else should join the scoping call? And how does your team usually evaluate and approve new creative technology?</p>
+        </div>
+        <div class="card cta">
+          <div class="lbl">Proposed next step</div>
+          <p>Book the scoping call for the week of Dec 14, and send over two Snapshot ads and your brand guidelines.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Prepared by Mitchell Vickers · Account POV for Progressive</span><span>04 / 05</span></div>
+  </section>
+
+  <!-- 05 MEASURING IMPACT (BACKUP) -->
+  <section class="slide light" data-n="5">
+    <div class="top">
+      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
+      <div class="tag">Backup · ROI model</div>
     </div>
     <div class="head">
       <h1>Measuring impact.</h1>
@@ -405,38 +531,7 @@
       </div>
       <div class="scale b"><span class="pill">For context</span><span>Progressive spent nearly <b>$3.5B</b> on advertising in 2024. Even small gains in creative efficiency matter at that scale.</span></div>
     </div>
-    <div class="foot"><span class="src">Sensitivity model, not a Progressive forecast · Ad spend: <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/3/progressives-advertising-expenditure-hits-record-high-in-2024-88020488" target="_blank" rel="noopener">S&amp;P Global, 2024</a> · Runway results self-reported: <a href="https://runway.com/product/ads" target="_blank" rel="noopener">Runway Ads page</a>, <a href="https://runway.com/news/company-news/introducing-runway-ads" target="_blank" rel="noopener">launch post, Sep 30, 2026</a></span><span>03 / 04</span></div>
-  </section>
-
-  <!-- 04 NEXT STEPS -->
-  <section class="slide light" data-n="4">
-    <div class="top">
-      <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
-      <div class="tag">Recommended next steps</div>
-    </div>
-    <div class="head">
-      <h1>Recommended next steps.</h1>
-      <div class="sub">A plan that respects the holidays and gets to a decision in January.</div>
-    </div>
-    <div class="body">
-      <div class="tl">
-        <div class="ms now b"><div class="dot">1</div><div class="when">Today · Dec 7</div><h4>Discovery and demo</h4><p>Align on goals, problems and the use cases that matter most.</p><div class="get"><span>You get</span>Shared view of goals and fit</div><div class="who2">Integrated Marketing · Ninety6</div></div>
-        <div class="ms b"><div class="dot">2</div><div class="when">Week of Dec 14</div><h4>Scoping and use-case review</h4><p>Choose the campaign. You share two recent Snapshot ads and your brand guidelines.</p><div class="get"><span>You get</span>Agreed scope and success criteria</div><div class="who2">Ninety6 · Performance Marketing · Legal</div></div>
-        <div class="ms b"><div class="dot">3</div><div class="when">Week of Jan 4</div><h4>Proof of concept review</h4><p>18 assets built on your Brand Kit, measured against today's baseline.</p><div class="get"><span>You get</span>Results vs. today's baseline</div><div class="who2">Integrated Marketing · Ninety6</div></div>
-        <div class="ms b"><div class="dot">4</div><div class="when">Week of Jan 11</div><h4>Proposal review</h4><p>Scope, pricing and rollout plan for the land with Ninety6.</p><div class="get"><span>You get</span>A go or no-go decision in January</div><div class="who2">Integrated Marketing · Procurement</div></div>
-      </div>
-      <div class="ask b">
-        <div class="card">
-          <div class="lbl">To get this right</div>
-          <p>Who else should join the scoping call? And how does your team usually evaluate and approve new creative technology?</p>
-        </div>
-        <div class="card cta">
-          <div class="lbl">Proposed next step</div>
-          <p>Book the scoping call for the week of Dec 14, and send over two Snapshot ads and your brand guidelines.</p>
-        </div>
-      </div>
-    </div>
-    <div class="foot"><span>Prepared by Mitchell Vickers · Account POV for Progressive</span><span>04 / 04</span></div>
+    <div class="foot"><span class="src">Sensitivity model, not a Progressive forecast · Ad spend: <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/3/progressives-advertising-expenditure-hits-record-high-in-2024-88020488" target="_blank" rel="noopener">S&amp;P Global, 2024</a> · Runway results self-reported: <a href="https://runway.com/product/ads" target="_blank" rel="noopener">Runway Ads page</a>, <a href="https://runway.com/news/company-news/introducing-runway-ads" target="_blank" rel="noopener">launch post, Sep 30, 2026</a></span><span>05 / 05</span></div>
   </section>
 
 </div>
@@ -575,6 +670,9 @@
     $('o_net').textContent = money(net);
     $('o_roi').textContent = inv > 0 ? Math.round(net/inv*100) + '%' : '—';
     $('o_days').textContent = (+(days*pt).toFixed(1)).toString();
+    const put = (c,v) => document.querySelectorAll('.'+c).forEach(e=>e.textContent=v);
+    put('sd0', days); put('sd1', (+(days*(1-pt)).toFixed(1)).toString());
+    put('sc0', '$' + Math.round(cost).toLocaleString()); put('sc1', '$' + Math.round(rcost).toLocaleString());
   }
   document.querySelectorAll('input').forEach(i=>i.addEventListener('input', calc));
   calc();
