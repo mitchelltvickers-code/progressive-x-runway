@@ -1,12 +1,12 @@
 # Progressive × Runway · Account POV
 
-A five-slide, single-file web deck (`index.html`, with headshots in `img/`) that shares a point of view on Progressive as an account: what their leaders are saying, where Runway fits, how to measure impact on one campaign, a proof of concept, and next steps.
+A four-slide, single-file web deck (`index.html`, with headshots in `img/`) that shares a point of view on Progressive as an account: what their leaders are saying, where Runway fits, how to measure impact on one campaign, and next steps.
 
 ## Presenting
 
 - Click, →, space or Page Down reveals the next section; ← or Page Up steps back.
-- **O** shows all five slides at once; click one to jump to it. **F** toggles full screen.
-- `#1` to `#5` in the URL opens a specific slide.
+- **O** shows all four slides at once; click one to jump to it. **F** toggles full screen.
+- `#1` to `#4` in the URL opens a specific slide.
 - Slide 3's calculator is live: type Progressive's own numbers into any field.
 
 ## Sources
