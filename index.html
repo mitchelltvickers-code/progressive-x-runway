@@ -141,7 +141,7 @@
   .mid .d{font-size:34px;font-weight:800;letter-spacing:-.03em}
   .mid .d input{width:46px;-moz-appearance:textfield;font:inherit;color:inherit;text-align:right;border:none;border-bottom:1.5px dashed var(--blue);background:transparent;outline:none}
   .mid .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-  .results{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #c9d6dc;border-radius:6px;background:var(--white);flex:none}
+  .results{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid #c9d6dc;border-radius:6px;background:var(--white);flex:none}
   .res{padding:14px 18px;border-right:1px solid #e3ebee}
   .res .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
   .res .v{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--steel);margin-top:2px}
@@ -383,7 +383,7 @@
           <div class="row"><div class="k">The problem</div><div class="v">Tired ads push cost per quote up, and new versions can’t keep pace.</div></div>
           <div class="row cost"><div class="k">The cost</div><div class="v"><div class="ba">
             <div class="m"><b><span class="sd0">12</span> days</b><i>→</i><b class="r"><span class="sd1">7.2</span> days</b><em>to an approved asset</em></div>
-            <div class="m"><b><span class="sc0">$2,500</span></b><i>→</i><b class="r"><span class="sc1">$1,500</span></b><em>per approved asset</em></div>
+            <div class="m"><b><span class="sc0">$3,200</span></b><i>→</i><b class="r"><span class="sc1">$1,920</span></b><em>per approved asset</em></div>
           </div><div class="ill">Illustrative, swap in your numbers</div></div></div>
           <div class="row rw"><div class="k">With Runway</div><div class="v">Runway Ads + Agent build on-brand variants from your top Meta and Google ads, including Spanish.</div></div>
           <div class="row out"><div class="k">Outcome</div><div class="v">More tests on the same budget. Lower cost per quote.</div></div>
@@ -395,7 +395,7 @@
           <div class="row"><div class="k">The problem</div><div class="v">Every campaign needs 9:16, 1:1 and 16:9, plus seasonal and regional cuts.</div></div>
           <div class="row cost"><div class="k">The cost</div><div class="v"><div class="ba">
             <div class="m"><b><span class="sd0">12</span> days</b><i>→</i><b class="r"><span class="sd1">7.2</span> days</b><em>to an approved asset</em></div>
-            <div class="m"><b><span class="sc0">$2,500</span></b><i>→</i><b class="r"><span class="sc1">$1,500</span></b><em>per approved asset</em></div>
+            <div class="m"><b><span class="sc0">$3,200</span></b><i>→</i><b class="r"><span class="sc1">$1,920</span></b><em>per approved asset</em></div>
           </div><div class="ill">Illustrative, swap in your numbers</div></div></div>
           <div class="row rw"><div class="k">With Runway</div><div class="v">Edit Studio with Aleph 2.0 reframes and changes setting or season. Talent and product stay the same.</div></div>
           <div class="row out"><div class="k">Outcome</div><div class="v">Faster time to launch, more assets per campaign, lower cost per asset.</div></div>
@@ -465,28 +465,29 @@
         <div class="panel base">
           <div class="ph"><h3>Today</h3><span>Starting baseline</span></div>
           <div class="field"><div class="fl">Days to an approved asset<small>Days</small></div><input id="b_days" type="number" value="12" min="0"></div>
-          <div class="field"><div class="fl">Cost per approved asset<small>$ per asset</small></div><span class="cur">$</span><input id="b_cost" type="number" value="2500" min="0"></div>
+          <div class="field"><div class="fl">Cost per approved asset<small>$ per asset</small></div><span class="cur">$</span><input id="b_cost" type="number" value="3200" min="0"></div>
           <div class="field"><div class="fl">Assets per campaign<small>Approved assets</small></div><input id="b_assets" type="number" value="18" min="0"></div>
-          <div class="field"><div class="fl">Campaign production cost<small>Calculated</small></div><div class="calc" id="b_total">$45K</div></div>
+          <div class="field"><div class="fl">Campaign production cost<small>Calculated</small></div><div class="calc" id="b_total">$57.6K</div></div>
         </div>
         <div class="mid">
           <div><div class="d">−<input id="p_time" type="number" value="40" min="0" max="95">%</div><div class="k">Faster</div></div>
           <div><div class="d">−<input id="p_cost" type="number" value="40" min="0" max="95">%</div><div class="k">Cost per asset</div></div>
           <div><div class="d" id="cap">+67%</div><div class="k">Capacity, same budget</div></div>
-          <div><div class="d" id="gross">$18K</div><div class="k">Gross savings</div></div>
+          <div><div class="d" id="gross">$23K</div><div class="k">Gross savings</div></div>
         </div>
         <div class="panel run">
           <div class="ph"><h3>With Runway</h3><span>Illustrative</span></div>
           <div class="field"><div class="fl">Days to an approved asset<small>Days</small></div><div class="calc" id="r_days">7.2</div></div>
-          <div class="field"><div class="fl">Cost per approved asset<small>$ per asset</small></div><div class="calc" id="r_cost">$1,500</div></div>
+          <div class="field"><div class="fl">Cost per approved asset<small>$ per asset</small></div><div class="calc" id="r_cost">$1,920</div></div>
           <div class="field"><div class="fl">Same campaign output<small>Approved assets</small></div><div class="calc" id="r_assets">18</div></div>
-          <div class="field"><div class="fl">Runway investment<small>Placeholder · scoped together</small></div><span class="cur">$</span><input id="r_inv" type="number" value="10000" min="0"></div>
+          <div class="field"><div class="fl">Runway investment<small>This campaign's share of an annual plan · illustrative</small></div><span class="cur">$</span><input id="r_inv" type="number" value="5500" min="0"></div>
         </div>
       </div>
       <div class="results b">
-        <div class="res"><div class="k">Production savings</div><div class="v" id="o_sav">$18K</div><div class="s">before Runway investment</div></div>
-        <div class="res"><div class="k">Net value</div><div class="v" id="o_net">$8K</div><div class="s">savings less investment</div></div>
-        <div class="res"><div class="k">Return</div><div class="v" id="o_roi">80%</div><div class="s">net value ÷ investment</div></div>
+        <div class="res"><div class="k">Production savings</div><div class="v" id="o_sav">$23K</div><div class="s">before Runway investment</div></div>
+        <div class="res"><div class="k">Net value</div><div class="v" id="o_net">$17.5K</div><div class="s">savings less investment</div></div>
+        <div class="res"><div class="k">Return</div><div class="v" id="o_roi">319%</div><div class="s">net value ÷ investment</div></div>
+        <div class="res"><div class="k">Value per $1</div><div class="v" id="o_mult">4.2×</div><div class="s">savings ÷ investment</div></div>
         <div class="res"><div class="k">Time back</div><div class="v" id="o_days">4.8</div><div class="s">days saved per asset</div></div>
       </div>
       <div class="rproof b">
@@ -637,6 +638,7 @@
     $('o_sav').textContent = money(sav);
     $('o_net').textContent = money(net);
     $('o_roi').textContent = inv > 0 ? Math.round(net/inv*100) + '%' : '—';
+    $('o_mult').textContent = inv > 0 ? (sav/inv).toFixed(1) + '×' : '—';
     $('o_days').textContent = (+(days*pt).toFixed(1)).toString();
     const put = (c,v) => document.querySelectorAll('.'+c).forEach(e=>e.textContent=v);
     put('sd0', days); put('sd1', (+(days*(1-pt)).toFixed(1)).toString());
