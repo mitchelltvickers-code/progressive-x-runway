@@ -1,6 +1,6 @@
 # Progressive × Runway · Account POV
 
-A four-slide, single-file web deck (`index.html`, with headshots in `img/`) that shares a point of view on Progressive as an account: why I reached out, where Runway fits (three use cases), an illustrative ROI model for one Snapshot campaign, and a proof of concept on one Snapshot campaign.
+A four-slide, single-file web deck (`index.html`, with headshots in `img/`) that shares a point of view on Progressive as an account: why I reached out, where Runway fits (three use cases), an illustrative ROI model for one Snapshot campaign, and recommended next steps: a proof of concept (POC) on one Snapshot campaign.
 
 ## Presenting
 
