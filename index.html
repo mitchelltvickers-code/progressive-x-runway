@@ -56,10 +56,10 @@
   /* slide 1: quotes */
   .quote{display:grid;grid-template-columns:150px 1fr 150px;overflow:hidden;background:var(--card-dark);border:1px solid var(--line-dark);border-radius:6px;min-height:0}
   .who{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-right:1px solid var(--line-dark);padding:12px}
-  .who.photo{padding:0;position:relative;background-size:cover;background-position:center 25%;justify-content:flex-end;align-items:stretch}
-  .who.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,51,96,.95) 0%,rgba(10,51,96,.7) 32%,rgba(10,51,96,0) 70%)}
-  .who.photo .nm{position:relative;z-index:1;padding:8px 10px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
-  .who.photo .nm small{display:block;margin-top:3px;font-weight:500;opacity:.85;font-size:10px;letter-spacing:.02em;text-transform:none;line-height:1.3}
+  .who.photo{padding:0;position:relative;background-size:cover;background-position:center 35%;justify-content:space-between;align-items:stretch}
+  .who.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,51,96,.9) 0%,rgba(10,51,96,0) 28%,rgba(10,51,96,0) 62%,rgba(10,51,96,.95) 100%)}
+  .who.photo .nm{position:relative;z-index:1;padding:10px 10px 8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
+  .who.photo .tt{position:relative;z-index:1;padding:8px 10px 10px;font-weight:500;opacity:.9;font-size:10px;letter-spacing:.02em;line-height:1.3}
   .mono{width:62px;height:62px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:-.02em}
   .mono.alt{background:var(--white);color:var(--steel)}
   .mono.alt2{background:var(--sky);color:var(--steel)}
@@ -306,7 +306,7 @@
     <div class="body">
       <div id="cue">Click to begin</div>
       <div class="quote b">
-        <div class="who photo" style="background-image:url(img/dillon.jpg)"><div class="nm">Matt Dillon<small>Business Leader, Creative Development, Ninety6</small></div></div>
+        <div class="who photo" style="background-image:url(img/dillon.jpg)"><div class="nm">Matt Dillon</div><div class="tt">Business Leader, Creative Development, Ninety6</div></div>
         <div class="qtext">
           <blockquote>“Progressive has always embraced innovation and technology to <u>expand our creative teams’ ability</u> to tell fresh, compelling stories.”</blockquote>
           <div class="ctx">On “Drive Like an Animal”: “AI is an exciting tool that adds to our ability to innovate, but it’s just that—a tool.”</div>
@@ -315,7 +315,7 @@
         <div class="sig"><div class="n">01</div><div class="l">More creative<br>capacity</div></div>
       </div>
       <div class="quote b">
-        <div class="who photo" style="background-image:url(img/walsh.jpg)"><div class="nm">Meghan Walsh<small>VP, Business Leader, Integrated Marketing</small></div></div>
+        <div class="who photo" style="background-image:url(img/walsh.jpg)"><div class="nm">Meghan Walsh</div><div class="tt">VP, Business Leader, Integrated Marketing</div></div>
         <div class="qtext">
           <blockquote>“AI was going to allow us to <u>get it out the door faster</u> and meet our goals financially the right way.”</blockquote>
           <div class="ctx">On “Drive Like an Animal”: shelved in 2024 for time and budget, then made with AI a year later. “It moved the needle for us from a business perspective.”</div>
@@ -324,7 +324,7 @@
         <div class="sig"><div class="n">02</div><div class="l">Speed and<br>budget</div></div>
       </div>
       <div class="quote b">
-        <div class="who photo" style="background-image:url(img/griffith.jpg)"><div class="nm">Tricia Griffith<small>President &amp; CEO</small></div></div>
+        <div class="who photo" style="background-image:url(img/griffith.jpg)"><div class="nm">Tricia Griffith</div><div class="tt">President &amp; CEO</div></div>
         <div class="qtext">
           <blockquote>Progressive will keep advertising to support growth “<u>as long as that spend remains efficient</u>.”</blockquote>
           <div class="ctx">Direct advertising spend is up, with new customers acquired only within target economics.</div>
@@ -364,14 +364,14 @@
     <div class="foot"><span>Use cases are hypotheses to confirm together in discovery</span><span>02 / 04</span></div>
   </section>
 
-  <!-- 03 MEASURING IMPACT -->
+  <!-- 03 ROI -->
   <section class="slide light" data-n="3">
     <div class="top">
       <div class="lockup"><span class="prog">Progressive</span><span class="x">×</span><span class="rw">runway</span></div>
       <div class="tag">ROI model</div>
     </div>
     <div class="head">
-      <h1>Measuring impact.</h1>
+      <h1>ROI.</h1>
       <div class="sub">Here's what this could look like for one Snapshot campaign. Illustrative numbers. Let's swap in yours.</div>
     </div>
     <div class="body">
