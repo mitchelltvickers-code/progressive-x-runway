@@ -92,9 +92,12 @@
   .unm{font-size:40px;font-weight:800;letter-spacing:-.03em}
   .ur p{font-size:22px;line-height:1.4;opacity:.9;max-width:720px}
   .utag{border:1.5px solid var(--sky-300);color:var(--sky-300);border-radius:999px;padding:9px 18px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;white-space:nowrap;justify-self:end}
-  .idea{display:grid;grid-template-columns:170px 1fr;align-items:center;background:var(--white);color:var(--steel);border-radius:6px;padding:24px 26px;flex:none}
-  .idea .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--blue)}
-  .idea h2{font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+  .flow{display:flex;align-items:stretch;gap:0;border:1px solid var(--line-dark);border-radius:6px;overflow:hidden;flex:none}
+  .flow .lbl{background:var(--white);color:var(--steel);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:14px 18px;display:flex;align-items:center;width:170px}
+  .step{flex:1;padding:14px 20px;border-left:1px solid var(--line-dark)}
+  .step .s{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+  .step .t{font-size:18px;font-weight:700;margin-top:4px}
+  .step .d{font-size:13.5px;opacity:.75;margin-top:3px}
   .uc{background:var(--card-dark);border:1px solid var(--line-dark);border-radius:6px;padding:26px 26px 20px;display:flex;flex-direction:column;gap:13px}
   .uc .num{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
   .uc .num b{font-size:30px;letter-spacing:-.03em;opacity:1}
@@ -376,7 +379,12 @@
         <div class="ur b"><div class="un">02</div><div class="unm">Multiply</div><p>Adapt one approved spot to every format and season, with no reshoot.</p><div class="utag">Faster to launch</div></div>
         <div class="ur b"><div class="un">03</div><div class="unm">Repeat</div><p>Save the approved process as a Workflow, so anyone on Ninety6 can run it on brand.</p><div class="utag">Scale · Consistency</div></div>
       </div>
-      <div class="idea b"><div class="lbl">The idea</div><h2>Every creative dollar works harder, on your Brand Kit, with your team approving.</h2></div>
+      <div class="flow b">
+        <div class="lbl">In today's demo</div>
+        <div class="step"><div class="s">01 · Localize</div><div class="t">Edit Studio · Aleph 2.0 + Agent</div><div class="d">Vertical to 16:9, 1:1 and holiday</div></div>
+        <div class="step"><div class="s">02 · Multiply</div><div class="t">Runway Ads + Agent</div><div class="d">A live ad, 20 ways, incl. Spanish</div></div>
+        <div class="step"><div class="s">03 · Repeat</div><div class="t">Workflows + Agent</div><div class="d">Save the approved flow so anyone on Ninety6 can run it</div></div>
+      </div>
     </div>
     <div class="foot"><span>Use cases are hypotheses to confirm together in discovery</span><span>02 / 04</span></div>
   </section>
